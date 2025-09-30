@@ -1,0 +1,99 @@
+@if(product){
+<div class="container mx-auto px-4 py-10">
+    <!-- Product Detail Wrapper -->
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- Product Gallery -->
+            <div>
+                <img id="mainImage" [src]="mainImage" alt="Product Image" class="w-full h-auto rounded-lg shadow">
+                <div class="flex space-x-3 mt-4">
+                    @for (url of product.images; track $index) {
+                    <img [src]="url" class="w-30 h-20 rounded-md cursor-pointer border hover:border-blue-500" (click)="changeImage(url)" >
+                    }
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">{{product.name}}</h1>
+                <p class="text-gray-600 mt-2">{{product.shortDescription}}</p>
+                <div class="mt-4">
+                    <span class="text-2xl font-semibold text-red-600 mr-5 line-through">{{product.price}} GNF</span>
+                    <span class="text-2xl font-semibold text-blue-600 mr-5 ">-{{product.discount}} %</span>
+                    <span class="text-2xl font-semibold text-blue-600">{{sellingPrice}} GNF</span>
+
+                </div>
+             
+                <!-- Add to Cart Button -->
+                <div class="mt-6">
+                    <button  class="mb-2" (click)="addToWishList(product)">
+                        @if(isInWishlist(product)) {
+                         <mat-icon>favorite</mat-icon> 
+                        }@else {
+                        <mat-icon>favorite_border</mat-icon>
+                        }
+                      </button>
+                      @if(isProductInCart(product._id!)) {
+                        <button  class="w-full bg-blue-600 text-white py-3 rounded-md text-lg font-semibold hover:bg-blue-700" (click)="addToCart(product)">
+                        <mat-icon>remove_shopping_cart</mat-icon>Supprimer du panier
+                        </button>
+                    }@else {
+                        <button  class="w-full bg-blue-600 text-white py-3 rounded-md text-lg font-semibold hover:bg-blue-700" (click)="addToCart(product)">
+                         
+                         <mat-icon>add_shopping_cart</mat-icon>Ajouter au panier
+                        </button>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="mt-10 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-800 border-b pb-4 mb-4">Description du Produit</h2>
+        {{product.description}}
+    </div>
+
+    <!-- produits similaire-->
+    @if(similarProducts.length){
+    <div class="m-4">
+        <h2 class="text-2xl font-semibold text-gray-800 border-b pb-4 mb-4">Produits similaire</h2>
+        <div class="flex flex-wrap gap-2">
+            @for (product of similarProducts; track $index) {
+                <div class="w-3/12 shadow">
+                <app-product-card [product]="product"></app-product-card>
+                </div>
+            }     
+        </div>
+    </div>
+    }
+
+    <!-- Reviews Section -->
+    <div class="mt-10 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-800 border-b pb-4 mb-4">Commentaires</h2>
+        <div class="space-y-6">
+            <div class="border-b pb-4">
+                <p class="text-gray-700 font-medium">John Doe</p>
+                <p class="text-sm text-gray-500">⭐⭐⭐⭐⭐</p>
+                <p class="text-gray-600 mt-2">"These sneakers are amazing! Super comfortable and stylish. Definitely recommend!"</p>
+            </div>
+            <div class="border-b py-4">
+                <p class="text-gray-700 font-medium">Jane Smith</p>
+                <p class="text-sm text-gray-500">⭐⭐⭐⭐</p>
+                <p class="text-gray-600 mt-2">"Good quality, but they run a bit small. Order one size up!"</p>
+            </div>
+            <div class="py-4">
+                <p class="text-gray-700 font-medium">Michael Johnson</p>
+                <p class="text-sm text-gray-500">⭐⭐⭐⭐⭐</p>
+                <p class="text-gray-600 mt-2">"Best sneakers I've owned. The material is top-notch, and they look great!"</p>
+            </div>
+        </div>
+    </div>
+</div>
+}@else {
+    <h2>
+        Chargement...
+    </h2>
+}

@@ -1,0 +1,175 @@
+<div class="container mx-auto p-6">
+    <!-- Header -->
+    @if(orderStep==0){
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold text-center">Votre panier</h1>
+    </header>
+
+    
+    <!-- Cart Section -->
+    <div class="flex flex-col lg:flex-row gap-6">
+      <!-- Cart Items -->
+      <div class="flex-1 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold mb-4">Vos produits</h2>
+
+        <div class="space-y-4">
+          <!-- Cart Item -->
+          @for (item of cartItems; track $index) {
+          <div class="flex items-center justify-between border-b pb-4">
+            <div class="flex items-center gap-4">
+              <img [src]="item.product.images[0]" alt="Product Image" class="w-20 h-20 rounded-lg">
+              <div>
+                    <span class="text-1xl font-semibold text-red-600 mr-5 line-through">{{item.product.price}} GNF</span>
+                    <span class="text-1xl font-semibold text-blue-600 mr-5 ">-{{item.product.discount}} %</span>
+                    <span class="text-1xl font-semibold text-blue-600">{{sellingPrice(item.product)}} GNF</span>
+
+              </div>
+              <div class="text-1xl font-semibold text-black-600">
+                <h1>Total: {{sellingPrice(item.product)* item.quantity}} GNF </h1>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span>Quantité:</span>
+              <span class="text-lg bg-gray-400 rounded-sm px-3 py-2 shadow cursor-pointer"  (click)="addToCart(item.product._id!,-1)">-</span>
+              <span>{{item.quantity}}</span>
+              <span class="text-lg bg-gray-400 rounded-sm px-3 py-2 shadow cursor-pointer" (click)="addToCart(item.product._id!,1)">+</span>
+            </div>
+          </div>
+          
+        }
+
+          <!-- Repeat for more items -->
+    <!--  <div class="flex items-center justify-between border-b pb-4">
+            <div class="flex items-center gap-4">
+              <img src="https://via.placeholder.com/100" alt="Product Image" class="w-20 h-20 rounded-lg">
+              <div>
+                <h3 class="font-semibold">Another Product</h3>
+                <p class="text-sm text-gray-500">$15.00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <input type="number" value="2" class="w-16 p-2 border rounded-md text-center">
+              <button class="text-red-500 hover:text-red-700">Remove</button>
+            </div>
+          </div> -->
+        </div>
+      </div>    
+
+      <!-- Summary Section -->
+      <div class="w-full lg:w-1/3 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold mb-4">Commande</h2>
+
+        <div class="space-y-4">
+          <div class="flex justify-between">
+            <p>Reduction</p>
+            <p>0 GNF</p>
+          </div>
+          <div class="flex justify-between">
+            <p>Tax</p>
+            <p>0 GNF</p>
+          </div>
+          <div class="flex justify-between font-semibold">
+            <p>Total</p>
+            <p>{{totalAmmount}} GNF</p>
+          </div>
+        </div>
+
+        <button class="w-full mt-6 bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600" (click)="checkout()">
+          Valider la commande
+        </button>
+      </div>
+    </div>
+     }@else if(orderStep == 1) {
+        
+        <div class="flex justify-center w-full mt-10">
+            <div class="bg-white p-8 rounded-lg shadow-md w-6/12 max-w-md">
+                <header class="mb-6">
+                    <h1 class="text-3xl font-bold text-center">Votre panier</h1>
+                  </header>
+                  <h2 class="text-xl font-semibold mb-2">Votre adresse</h2>
+                <form [formGroup]="addressForm">
+                    <!-- Adress1 Field -->
+                    <div class="mb-4">
+                      <mat-form-field class="w-full">
+                          <mat-label for="name" >Addresse 1</mat-label>
+                          <input
+                            type="text"
+                            formControlName="address1"
+                            matInput
+                            placeholder="Votre adresse 1"
+                            
+                          />
+                      </mat-form-field>   
+                    </div>
+              
+                    <!-- Adress2  Field -->
+                    <div class="mb-4">
+                      <mat-form-field class="w-full">
+                        <mat-label for="name" >Addresse 2</mat-label>
+                        <input
+                          type="text"
+                          formControlName="address2"
+                          matInput
+                          placeholder="Votre adresse 2"
+                          
+                        />
+                      </mat-form-field>
+                    </div>
+              
+                    <!-- city Field -->
+                    <div class="mb-4">
+                      <mat-form-field class="w-full">
+                        <mat-label for="name" >Ville</mat-label>
+                        <input
+                          type="text"
+                          formControlName="city"
+                          matInput
+                          placeholder="Votre ville"
+                          
+                        />
+                      </mat-form-field>
+                    </div>
+        
+                    <!-- pincode Field -->
+                    <div class="mb-4">
+                        <mat-form-field class="w-full">
+                          <mat-label for="name" >Code pin</mat-label>
+                          <input
+                            type="text"
+                            formControlName="pincode"
+                            matInput
+                            placeholder="Votre code pin"
+                            
+                          />
+                        </mat-form-field>
+                      </div>
+              
+                    <!-- Submit Button -->
+                    <div>
+                      <button mat-raised-button (click)="addAddress()" > Continuer</button>
+                    </div>
+                  </form>
+            </div>
+        </div>   
+    }@else if (orderStep == 2) {
+        <div class="flex justify-center w-full mt-10">
+            <div class="bg-white p-8 rounded-lg shadow-md w-6/12 max-w-md">
+                <header class="mb-6">
+                    <h1 class="text-3xl font-bold text-center">Votre panier</h1>
+                  </header>
+                  <h2 class="text-2xl font-semibold mb-2">Selectionnez votre mode de payement</h2>
+                  <div class="p-30 shadow">
+                    <mat-radio-group [(ngModel)]="paymentType">
+                        <mat-radio-button value="cash">cash</mat-radio-button>
+                        <mat-radio-button value="card" disabled="true">Carte bancaire</mat-radio-button>
+                        <mat-radio-button value="mobile">Mobile</mat-radio-button>
+                      </mat-radio-group>
+
+                      <button class="mt-10" mat-raised-button (click)="completeOrder()" > Continuer</button>
+                  </div>
+                  
+            </div>
+        </div>   
+    }
+  </div>
+  

@@ -1,0 +1,37 @@
+<header class="ecommerce-header">
+    <div class="header-top">
+      <div class="logo cursor-pointer" routerLink="/"><span>GnakryMarket</span></div>
+      <div class="search-bar">
+        
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Rechercher des produits..." (keyup.enter)="onSearch($event)" />
+        <button>Recherche</button>
+      </div>
+      @if (authService.isAdmin) {
+
+        <a routerLink="/admin" class="profile-link">{{authService.userName}}</a>
+      }@else {
+        <a routerLink="/profile" class="profile-link">{{authService.userName}}</a>
+      }
+      @if (authService.isLoginIn) {
+        @if(!authService.isAdmin){
+        <a routerLink="/wishlists" class="profile-link"><mat-icon>favorite</mat-icon></a>
+        <a routerLink="/cart" class="profile-link"><mat-icon>shopping_cart</mat-icon></a>
+        <a routerLink="/orders" class="profile-link">Commande(s)</a>
+        }
+        <a href="/profile" class="profile-link" (click)="logout()" >Deconnexion</a>
+      }@else {
+        <a href="/profile" class="profile-link" routerLink="/login" >Se connecter</a>
+        <a href="/profile" class="profile-link" routerLink="/register" >Créer un compte</a>
+
+      }
+    </div>
+    @if (authService.isLoginIn) {
+    <nav class="header-bottom">
+      <ul class="category-menu">
+        @for (category of categoryList; track $index) {
+            <li (click)="searchCategory(category._id!)" class="cursor-pointer"><a>{{category.name}}</a></li>
+        }
+      </ul>
+    </nav>
+  }
+  </header>

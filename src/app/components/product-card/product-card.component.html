@@ -1,0 +1,35 @@
+<div class="border-r-4 w-full h-full shadow">
+    <!-- Product Image -->
+    <div style="text-align: center;">
+      <img [src]="product.images[0]" alt="Product image" [routerLink]="'/product/'+ product._id"
+            class="w-full h-52 object-cover cursor-pointer" >
+    </div>
+  
+    <!-- Product Details -->
+    <div style="margin-top: 15px;" >
+      <h3 style="font-size: 1.2rem; color: #333; font-weight: bold; margin: 0;">{{product.name}}</h3>
+      <p style="font-size: 0.9rem; color: #666; margin: 5px 0;">{{product.shortDescription}}</p>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+        <span style="font-size: 1rem; color: red;  " class="line-through">{{product.price}} GNF</span>
+        <span style="font-size: 1rem; color: #007bff; ">{{sellingPrice}} GNF</span>
+        <button mat-fab class="mb-2 mr-2" (click)="addToWishList(product)">
+          @if(isInWishlist(product)) {
+           <mat-icon>favorite</mat-icon>
+          }@else {
+          <mat-icon>favorite_border</mat-icon>
+          }
+        </button>
+
+        <button mat-fab class="mb-2" (click)="addToCart(product)">
+          @if(isProductInCart(product._id!)){      
+             <mat-icon>remove_shopping_cart</mat-icon>
+          }@else {
+            <mat-icon>add_shopping_cart</mat-icon>
+          }
+        </button>
+        
+        
+        
+      </div>
+    </div>
+  </div>

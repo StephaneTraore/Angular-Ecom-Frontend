@@ -1,12 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import {MatButtonModule} from '@angular/material/button';
 import { RouterOutlet } from '@angular/router';
+import { HeaderComponent } from './components/header/header.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { WishlistService } from './services/wishlist.service';
+import { CartService } from './services/cart.service';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MatButtonModule,HeaderComponent, FooterComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
   title = 'Ecom';
+
+  wishlistService=inject(WishlistService);
+  cartService=inject(CartService);
+  authService = inject(AuthService)
+  ngOnInit(){
+    if(this.authService.isLoginIn){
+    this.wishlistService.init();
+    this.cartService.init();
+    }
+  }
+ 
 }
